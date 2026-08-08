@@ -1,17 +1,29 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { COMPANY } from "@/config/company";
 import { WhatsAppIcon } from "@/components/ui/Icons";
 
 /**
  * One floating WhatsApp button on the primary number, sticky on every page.
- * Hidden on /contact, where it would sit over the form's submit button and
- * repeat the contact actions already on the page.
+ *
+ * It appears only once the hero is scrolled past, so it never sits on top of
+ * the hero's own call-to-action, and it is left out of /contact entirely,
+ * where it would cover the form's submit button.
  */
 export default function WhatsAppFloat() {
   const pathname = usePathname();
-  if (pathname === "/contact") return null;
+  const [shown, setShown] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setShown(window.scrollY > 420);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  if (pathname === "/contact" || !shown) return null;
 
   return (
     <a
