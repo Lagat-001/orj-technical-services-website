@@ -4,8 +4,10 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Phone, Mail, MapPin, MessageCircle, Clock, CheckCircle2 } from "lucide-react";
 import { COMPANY } from "@/config/company";
+import { serviceGroups } from "@/data/services";
+import PhoneActions from "@/components/ui/PhoneActions";
+import { MailIcon, PinIcon, ClockIcon, CheckIcon, DoubleRule } from "@/components/ui/Icons";
 
 const schema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
@@ -27,7 +29,7 @@ export default function ContactContent() {
   } = useForm<FormData>({ resolver: zodResolver(schema) });
 
   function onSubmit(data: FormData) {
-    const subject = encodeURIComponent(`Service Inquiry: ${data.service}`);
+    const subject = encodeURIComponent(`Service enquiry: ${data.service}`);
     const body = encodeURIComponent(
       `Name: ${data.name}\nPhone: ${data.phone}\nEmail: ${data.email || "N/A"}\nService: ${data.service}\n\nMessage:\n${data.message || "N/A"}`
     );
@@ -36,204 +38,174 @@ export default function ContactContent() {
   }
 
   return (
-    <section className="py-20" style={{ backgroundColor: "var(--bg)" }}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+    <section className="sect tinted">
+      <div className="wrap contact-grid">
+        {/* Details */}
+        <div>
+          <span className="s-eyebrow">Get in touch</span>
+          <h2 className="s-title">Two live numbers, one hour</h2>
+          <DoubleRule />
+          <p className="s-sub">
+            WhatsApp is the fastest way to reach us — send a photo of the job and we will come back
+            to you with next steps.
+          </p>
 
-          {/* Left: Contact info */}
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-widest mb-2" style={{ color: "var(--green-accent)" }}>
-              Get in Touch
-            </p>
-            <h2 className="text-3xl font-bold mb-4" style={{ color: "var(--green)" }}>
-              Contact Us
-            </h2>
-            <p className="text-gray-500 mb-8 leading-relaxed">
-              We respond to all inquiries within 1 hour during business hours.
-              For urgent requests, WhatsApp gets the fastest response.
-            </p>
+          <PhoneActions />
 
-            <div className="space-y-4">
-              {/* WhatsApp 1 */}
-              <div className="flex items-start gap-4 p-4 bg-white rounded-xl border border-gray-100">
-                <div className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: "#25D366" }}>
-                  <MessageCircle size={18} className="text-white" />
-                </div>
-                <div>
-                  <p className="font-semibold text-sm mb-0.5" style={{ color: "var(--green)" }}>WhatsApp — Sales</p>
-                  <a href={`https://wa.me/${COMPANY.phone1WA}?text=${COMPANY.whatsappMsg}`} target="_blank" rel="noopener noreferrer" className="text-sm" style={{ color: "#25D366" }}>
-                    {COMPANY.phone1Display} →
-                  </a>
-                </div>
+          <div className="ccard" style={{ marginTop: 22 }}>
+            <div className="crow">
+              <span className="ic">
+                <MailIcon />
+              </span>
+              <div>
+                <small>Email</small>
+                <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
               </div>
-
-              {/* WhatsApp 2 */}
-              <div className="flex items-start gap-4 p-4 bg-white rounded-xl border border-gray-100">
-                <div className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: "#25D366" }}>
-                  <MessageCircle size={18} className="text-white" />
-                </div>
-                <div>
-                  <p className="font-semibold text-sm mb-0.5" style={{ color: "var(--green)" }}>WhatsApp — Support</p>
-                  <a href={`https://wa.me/${COMPANY.phone2WA}?text=${COMPANY.whatsappMsg}`} target="_blank" rel="noopener noreferrer" className="text-sm" style={{ color: "#25D366" }}>
-                    {COMPANY.phone2Display} →
-                  </a>
-                </div>
+            </div>
+            <div className="crow">
+              <span className="ic">
+                <PinIcon />
+              </span>
+              <div>
+                <small>Office</small>
+                <div className="v">{COMPANY.address}</div>
               </div>
-
-              {/* Phone */}
-              <div className="flex items-start gap-4 p-4 bg-white rounded-xl border border-gray-100">
-                <div className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: "var(--green-soft)" }}>
-                  <Phone size={18} className="text-white" />
-                </div>
-                <div>
-                  <p className="font-semibold text-sm mb-0.5" style={{ color: "var(--green)" }}>Phone</p>
-                  <a href={`tel:${COMPANY.phone1WA}`} className="text-sm text-gray-600 hover:underline block">{COMPANY.phone1Display}</a>
-                  <a href={`tel:${COMPANY.phone2WA}`} className="text-sm text-gray-600 hover:underline block">{COMPANY.phone2Display}</a>
-                </div>
-              </div>
-
-              {/* Email */}
-              <div className="flex items-start gap-4 p-4 bg-white rounded-xl border border-gray-100">
-                <div className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: "var(--green-soft)" }}>
-                  <Mail size={18} className="text-white" />
-                </div>
-                <div>
-                  <p className="font-semibold text-sm mb-0.5" style={{ color: "var(--green)" }}>Email</p>
-                  <a href={`mailto:${COMPANY.email}`} className="text-sm text-gray-600 hover:underline">{COMPANY.email}</a>
-                </div>
-              </div>
-
-              {/* Address */}
-              <div className="flex items-start gap-4 p-4 bg-white rounded-xl border border-gray-100">
-                <div className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: "var(--green)" }}>
-                  <MapPin size={18} className="text-white" />
-                </div>
-                <div>
-                  <p className="font-semibold text-sm mb-0.5" style={{ color: "var(--green)" }}>Address</p>
-                  <p className="text-sm text-gray-600">{COMPANY.address}</p>
-                </div>
-              </div>
-
-              {/* Hours */}
-              <div className="flex items-start gap-4 p-4 bg-white rounded-xl border border-gray-100">
-                <div className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: "var(--green-accent)" }}>
-                  <Clock size={18} className="text-white" />
-                </div>
-                <div>
-                  <p className="font-semibold text-sm mb-0.5" style={{ color: "var(--green)" }}>Working Hours</p>
-                  <p className="text-sm text-gray-600">{COMPANY.workingHours}</p>
-                  <p className="text-sm text-gray-600">{COMPANY.emergencySupport}</p>
-                </div>
+            </div>
+            <div className="crow">
+              <span className="ic">
+                <ClockIcon />
+              </span>
+              <div>
+                <small>Hours</small>
+                <div className="v">Open 24 hours, 7 days a week</div>
               </div>
             </div>
           </div>
-
-          {/* Right: Form */}
-          <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
-            {submitted ? (
-              <div className="flex flex-col items-center justify-center h-full text-center py-10">
-                <CheckCircle2 size={56} className="mb-4" style={{ color: "#25D366" }} />
-                <h3 className="text-xl font-bold mb-2" style={{ color: "var(--green)" }}>Message Sent!</h3>
-                <p className="text-gray-500 text-sm">
-                  Your email client should have opened. If not, email us directly at{" "}
-                  <a href={`mailto:${COMPANY.email}`} className="underline" style={{ color: "var(--green-soft)" }}>
-                    {COMPANY.email}
-                  </a>
-                </p>
-              </div>
-            ) : (
-              <>
-                <h3 className="text-xl font-bold mb-6" style={{ color: "var(--green)" }}>
-                  Send Us a Message
-                </h3>
-                <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-                  <div>
-                    <label className="block text-sm font-medium mb-1 text-gray-700">Full Name *</label>
-                    <input
-                      type="text"
-                      placeholder="Your name"
-                      {...register("name")}
-                      className="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    />
-                    {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name.message}</p>}
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium mb-1 text-gray-700">Phone / WhatsApp *</label>
-                    <input
-                      type="tel"
-                      placeholder="+971 XX XXX XXXX"
-                      {...register("phone")}
-                      className="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    />
-                    {errors.phone && <p className="text-red-500 text-xs mt-1">{errors.phone.message}</p>}
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium mb-1 text-gray-700">Email (optional)</label>
-                    <input
-                      type="email"
-                      placeholder="you@example.com"
-                      {...register("email")}
-                      className="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    />
-                    {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email.message}</p>}
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium mb-1 text-gray-700">Service Required *</label>
-                    <select
-                      {...register("service")}
-                      className="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-700"
-                    >
-                      <option value="">Select a service</option>
-                      <option>AC Installation &amp; Maintenance</option>
-                      <option>Ventilation Systems</option>
-                      <option>Interior Fit-Out Works</option>
-                      <option>Tiling Works</option>
-                      <option>Electrical Services</option>
-                      <option>Plumbing Services</option>
-                      <option>Manpower Supply</option>
-                      <option>Packing &amp; Moving Services</option>
-                      <option>Robotics &amp; Modern Construction Systems</option>
-                      <option>Other / General Inquiry</option>
-                    </select>
-                    {errors.service && <p className="text-red-500 text-xs mt-1">{errors.service.message}</p>}
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium mb-1 text-gray-700">Message</label>
-                    <textarea
-                      rows={4}
-                      placeholder="Describe your requirement..."
-                      {...register("message")}
-                      className="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="w-full py-3 rounded-lg font-semibold text-sm text-white transition-opacity hover:opacity-90 disabled:opacity-60"
-                    style={{ backgroundColor: "var(--green)" }}
-                  >
-                    {isSubmitting ? "Sending..." : "Send Message"}
-                  </button>
-
-                  <p className="text-xs text-center text-gray-400">
-                    Or reach us instantly via{" "}
-                    <a href={`https://wa.me/${COMPANY.phone1WA}`} target="_blank" rel="noopener noreferrer" className="font-medium" style={{ color: "#25D366" }}>
-                      WhatsApp
-                    </a>
-                  </p>
-                </form>
-              </>
-            )}
-          </div>
         </div>
 
-        {/* Map embed */}
-        <div className="mt-12 rounded-2xl overflow-hidden border border-gray-200 shadow-sm h-72">
+        {/* Form */}
+        <div className="form-card">
+          {submitted ? (
+            <div className="form-done">
+              <span className="form-done-ic" aria-hidden="true">
+                <CheckIcon />
+              </span>
+              <h3>Message ready to send</h3>
+              <p>
+                Your email app should have opened. If it did not, email us directly at{" "}
+                <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a> — or WhatsApp us for a
+                faster reply.
+              </p>
+            </div>
+          ) : (
+            <>
+              <h3 className="form-title">Send us a message</h3>
+              <p className="form-sub">Fields marked * are required.</p>
+
+              <form onSubmit={handleSubmit(onSubmit)} noValidate>
+                <div className="field">
+                  <label htmlFor="cf-name">Full name *</label>
+                  <input
+                    id="cf-name"
+                    type="text"
+                    placeholder="Your name"
+                    autoComplete="name"
+                    aria-invalid={!!errors.name}
+                    aria-describedby={errors.name ? "cf-name-err" : undefined}
+                    {...register("name")}
+                  />
+                  {errors.name && (
+                    <p className="field-err" id="cf-name-err">
+                      {errors.name.message}
+                    </p>
+                  )}
+                </div>
+
+                <div className="field">
+                  <label htmlFor="cf-phone">Phone / WhatsApp *</label>
+                  <input
+                    id="cf-phone"
+                    type="tel"
+                    placeholder="+971 XX XXX XXXX"
+                    autoComplete="tel"
+                    aria-invalid={!!errors.phone}
+                    aria-describedby={errors.phone ? "cf-phone-err" : undefined}
+                    {...register("phone")}
+                  />
+                  {errors.phone && (
+                    <p className="field-err" id="cf-phone-err">
+                      {errors.phone.message}
+                    </p>
+                  )}
+                </div>
+
+                <div className="field">
+                  <label htmlFor="cf-email">Email (optional)</label>
+                  <input
+                    id="cf-email"
+                    type="email"
+                    placeholder="you@example.com"
+                    autoComplete="email"
+                    aria-invalid={!!errors.email}
+                    aria-describedby={errors.email ? "cf-email-err" : undefined}
+                    {...register("email")}
+                  />
+                  {errors.email && (
+                    <p className="field-err" id="cf-email-err">
+                      {errors.email.message}
+                    </p>
+                  )}
+                </div>
+
+                <div className="field">
+                  <label htmlFor="cf-service">What do you need? *</label>
+                  <select
+                    id="cf-service"
+                    aria-invalid={!!errors.service}
+                    aria-describedby={errors.service ? "cf-service-err" : undefined}
+                    defaultValue=""
+                    {...register("service")}
+                  >
+                    <option value="" disabled>
+                      Select a service
+                    </option>
+                    {serviceGroups.map((g) => (
+                      <optgroup label={g.title} key={g.id}>
+                        {g.services.map((s) => (
+                          <option key={s.name}>{s.name}</option>
+                        ))}
+                      </optgroup>
+                    ))}
+                    <option>Something else</option>
+                  </select>
+                  {errors.service && (
+                    <p className="field-err" id="cf-service-err">
+                      {errors.service.message}
+                    </p>
+                  )}
+                </div>
+
+                <div className="field">
+                  <label htmlFor="cf-message">Message</label>
+                  <textarea
+                    id="cf-message"
+                    rows={4}
+                    placeholder="Describe the job — where it is, and what needs doing."
+                    {...register("message")}
+                  />
+                </div>
+
+                <button type="submit" className="btn btn-call form-submit" disabled={isSubmitting}>
+                  {isSubmitting ? "Sending…" : "Send message"}
+                </button>
+              </form>
+            </>
+          )}
+        </div>
+      </div>
+
+      <div className="wrap" style={{ marginTop: 40 }}>
+        <div className="map-card">
           <iframe
             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d231612.2847684268!2d55.07873055!3d25.20484445!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f43496ad9c645%3A0xbde66e5084295162!2sDubai%20-%20United%20Arab%20Emirates!5e0!3m2!1sen!2sae!4v1234567890"
             width="100%"
@@ -242,7 +214,7 @@ export default function ContactContent() {
             allowFullScreen
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-            title="ORJ Technical Services Location — Dubai, UAE"
+            title="ORJ Technical Services location — Dubai, UAE"
           />
         </div>
       </div>

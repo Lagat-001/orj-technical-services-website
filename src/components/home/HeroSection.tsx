@@ -41,11 +41,11 @@ export default function HeroSection() {
         <div className="wrap in">
           <span className="eyebrow">Dubai — United Arab Emirates</span>
           <h1>
-            Beat the Dubai heat. Stay <span className="hl">cool</span>, year round.
+            One licensed team for every <span className="hl">technical</span> job in your building.
           </h1>
           <p className="lede">
-            Air conditioning, ventilation, fit-out and full technical services — engineered by
-            certified specialists and trusted across the UAE since 2014.
+            Electrical, plumbing, air conditioning, automation, security, fit-out and specialist
+            equipment installation — across Dubai and the UAE since 2014.
           </p>
 
           <div className="chips">

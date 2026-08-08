@@ -18,6 +18,9 @@ export const COMPANY = {
   tradeLicense: "1551741",
   whatsappMsg: "Hello%2C%20I%20would%20like%20to%20inquire%20about%20your%20services.",
   quoteMsg: "Hello%2C%20I%20would%20like%20to%20get%20a%20free%20quote.",
+  // Open-ended prefill so the sender finishes the sentence themselves.
+  enquiryMsg:
+    "Hello%20ORJ%20Technical%20Services%2C%20I%20would%20like%20to%20enquire%20about%20",
   workingHours: "Mon – Sat: 8:00 AM – 6:00 PM",
   emergencySupport: "24/7 Emergency Support Available",
 } as const;

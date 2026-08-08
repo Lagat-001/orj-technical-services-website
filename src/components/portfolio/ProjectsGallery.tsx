@@ -6,7 +6,8 @@ import Lightbox from "@/components/ui/Lightbox";
 import { projects, categories, type Project } from "@/data/projects";
 import { PhotoIcon, VideoIcon } from "@/components/ui/Icons";
 
-export default function ProjectsGallery() {
+/** `bare` drops the section shell so the grid can sit under an existing heading. */
+export default function ProjectsGallery({ bare = false }: { bare?: boolean }) {
   const [active, setActive] = useState<string>("All");
   const [selected, setSelected] = useState<Project | null>(null);
 
@@ -17,7 +18,7 @@ export default function ProjectsGallery() {
     <>
       <Lightbox project={selected} onClose={() => setSelected(null)} />
 
-      <section className="sect tinted">
+      <section className={bare ? "sect-bare" : "sect tinted"}>
         <div className="wrap">
           {showFilters && (
             <div className="filter-row">

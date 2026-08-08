@@ -159,6 +159,72 @@ export function ManpowerIcon() {
   );
 }
 
+export function SmartHomeIcon() {
+  return (
+    <svg {...svc}>
+      <path d="M3.5 10.5 12 3.5l8.5 7" />
+      <path d="M5.5 9.5V20h13V9.5" />
+      <path d="M9.5 16.2a3.4 3.4 0 0 1 5 0M11 18.6a1.3 1.3 0 0 1 2 0" />
+      <path d="M7.8 13.6a6 6 0 0 1 8.4 0" />
+    </svg>
+  );
+}
+
+export function CameraIcon() {
+  return (
+    <svg {...svc}>
+      <path d="M3 8.6 16.4 5l1.3 4.4L4.3 13z" />
+      <path d="M4.3 13v5.5a1.5 1.5 0 0 0 1.5 1.5h4.4a1.5 1.5 0 0 0 1.5-1.5V15" />
+      <path d="M17.7 9.4 21 8.2v5l-3.3-1.2" />
+      <path d="M7.4 7.8 8.3 11" />
+    </svg>
+  );
+}
+
+export function ChamberIcon() {
+  return (
+    <svg {...svc}>
+      <path d="M7 8.2a5 5 0 0 1 10 0V21H7z" />
+      <path d="M7 8.2h10" />
+      <path d="M12 8.6V21" />
+      <path d="M9.6 12.2v5M14.4 12.2v5" />
+      <path d="M5.4 5.6a8 8 0 0 1 13.2 0" />
+    </svg>
+  );
+}
+
+export function CeilingIcon() {
+  return (
+    <svg {...svc}>
+      <path d="M3 5h18M3 9.5h18M3 14h18" />
+      <path d="M8 5v4.5M16 9.5V14M12 14v5.5" />
+      <path d="M7 19.5h10" />
+    </svg>
+  );
+}
+
+export function DocIcon() {
+  return (
+    <svg {...svc}>
+      <path d="M13.5 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5z" />
+      <path d="M13.5 3v5.5H19" />
+      <path d="M8.5 13h7M8.5 16.5h4.5" />
+    </svg>
+  );
+}
+
+/** Resolve a service-group icon key from src/data/services.ts. */
+export const groupIcons: Record<string, () => React.JSX.Element> = {
+  bolt: BoltIcon,
+  drop: DropIcon,
+  ac: AcIcon,
+  smart: SmartHomeIcon,
+  camera: CameraIcon,
+  chamber: ChamberIcon,
+  ceiling: CeilingIcon,
+  doc: DocIcon,
+};
+
 /* ---- Media count badges ---- */
 export function PhotoIcon() {
   return (

@@ -1,33 +1,40 @@
 import { Metadata } from "next";
+import PageHero from "@/components/layout/PageHero";
+import ResponseBand from "@/components/ui/ResponseBand";
+import InstallationGallery from "@/components/installations/InstallationGallery";
 import ProjectsGallery from "@/components/portfolio/ProjectsGallery";
 import CTASection from "@/components/home/CTASection";
 import { DoubleRule } from "@/components/ui/Icons";
 
 export const metadata: Metadata = {
-  title: "Portfolio — ORJ Technical Services L.L.C.",
+  title: "Recent Work — Installation & Maintenance Projects in Dubai",
   description:
-    "View completed AC, fit-out, ventilation, and maintenance projects by ORJ Technical Services in Dubai.",
+    "Recent installation and maintenance work by ORJ Technical Services in Dubai — specialist equipment and therapy chamber installation, AC, electrical, plumbing and fit-out.",
 };
 
 export default function PortfolioPage() {
   return (
     <>
-      <section className="hero" style={{ borderBottomWidth: 5 }}>
-        <div className="wm" aria-hidden="true" />
-        <div className="wrap in" style={{ paddingTop: 64, paddingBottom: 64 }}>
-          <span className="eyebrow">Our work</span>
-          <h1 style={{ fontSize: "clamp(2rem, 4.4vw, 3.2rem)", maxWidth: "18ch" }}>
-            Projects across Dubai
-          </h1>
-          <p className="lede">
-            A selection of completed projects across Dubai and the UAE — each delivered with quality
-            and care.
-          </p>
-          <DoubleRule />
+      <PageHero
+        eyebrow="Our work"
+        title="Projects across Dubai"
+        lede="A selection of completed work across Dubai and the UAE. Every photograph is cropped to the work itself — we never publish anything that identifies a client or a property."
+      />
+      <ResponseBand />
+
+      <InstallationGallery />
+
+      <section className="sect tinted">
+        <div className="wrap">
+          <div className="s-head center">
+            <span className="s-eyebrow">More work</span>
+            <h2 className="s-title">Recent site photography</h2>
+            <DoubleRule center />
+          </div>
         </div>
+        <ProjectsGallery bare />
       </section>
 
-      <ProjectsGallery />
       <CTASection />
     </>
   );

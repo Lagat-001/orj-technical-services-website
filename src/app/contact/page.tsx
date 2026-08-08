@@ -1,33 +1,23 @@
 import { Metadata } from "next";
+import PageHero from "@/components/layout/PageHero";
+import ResponseBand from "@/components/ui/ResponseBand";
 import ContactContent from "@/components/contact/ContactContent";
 
 export const metadata: Metadata = {
-  title: "Contact — ORJ Technical Services L.L.C.",
+  title: "Contact — Call or WhatsApp ORJ Technical Services, Dubai",
   description:
-    "Contact ORJ Technical Services in Dubai. WhatsApp, call, or email us for a free quote.",
+    "Call or WhatsApp ORJ Technical Services in Dubai on +971 50 574 0814 or +971 50 768 2711, or email info@orjtechnicalservices.com. We answer in under one hour, 24/7.",
 };
 
 export default function ContactPage() {
   return (
     <>
-      {/* Page header */}
-      <section
-        className="py-16"
-        style={{
-          background: "linear-gradient(135deg, var(--green) 0%, var(--green-soft) 100%)",
-        }}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-sm font-semibold uppercase tracking-widest mb-2" style={{ color: "var(--green-accent)" }}>
-            Reach Us
-          </p>
-          <h1 className="text-4xl font-bold text-white mb-4">Contact Us</h1>
-          <p className="text-gray-300 max-w-xl mx-auto">
-            Get a free consultation and quote. We respond within 1 hour.
-          </p>
-        </div>
-      </section>
-
+      <PageHero
+        eyebrow="Reach us"
+        title="Contact us"
+        lede="Tell us what you need. Both numbers below are live — call or WhatsApp, whichever is easier."
+      />
+      <ResponseBand />
       <ContactContent />
     </>
   );

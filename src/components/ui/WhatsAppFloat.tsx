@@ -1,30 +1,30 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { COMPANY } from "@/config/company";
 import { WhatsAppIcon } from "@/components/ui/Icons";
 
-const bubbles = [
-  { label: "Sales", number: COMPANY.phone1WA, display: COMPANY.phone1Display },
-  { label: "Support", number: COMPANY.phone2WA, display: COMPANY.phone2Display },
-];
-
+/**
+ * One floating WhatsApp button on the primary number, sticky on every page.
+ * Hidden on /contact, where it would sit over the form's submit button and
+ * repeat the contact actions already on the page.
+ */
 export default function WhatsAppFloat() {
+  const pathname = usePathname();
+  if (pathname === "/contact") return null;
+
   return (
-    <div className="fab-stack">
-      {bubbles.map((b) => (
-        <span className="fab-item" key={b.number}>
-          <span className="fab-label" aria-hidden="true">
-            {b.label} · {b.display}
-          </span>
-          <a
-            className="fab"
-            href={`https://wa.me/${b.number}?text=${COMPANY.whatsappMsg}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`WhatsApp ${b.label} — ${b.display}`}
-          >
-            <WhatsAppIcon />
-          </a>
-        </span>
-      ))}
-    </div>
+    <a
+      className="fab"
+      href={`https://wa.me/${COMPANY.phone1WA}?text=${COMPANY.enquiryMsg}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat with us on WhatsApp"
+    >
+      <WhatsAppIcon />
+      <span className="fab-label" aria-hidden="true">
+        Chat with us
+      </span>
+    </a>
   );
 }

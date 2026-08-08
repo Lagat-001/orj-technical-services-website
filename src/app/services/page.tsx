@@ -1,36 +1,27 @@
 import { Metadata } from "next";
-import ServicesGrid from "@/components/services/ServicesGrid";
+import PageHero from "@/components/layout/PageHero";
+import ResponseBand from "@/components/ui/ResponseBand";
+import ServiceGroups from "@/components/services/ServiceGroups";
+import InstallationGallery from "@/components/installations/InstallationGallery";
 import CTASection from "@/components/home/CTASection";
+import { serviceCount, serviceGroups } from "@/data/services";
 
 export const metadata: Metadata = {
-  title: "Services — ORJ Technical Services L.L.C.",
-  description:
-    "AC installation, ventilation, fit-out works, maintenance contracts, and technical services in Dubai, UAE.",
+  title: "Services — Electrical, Plumbing, AC, Automation & Installation in Dubai",
+  description: `All ${serviceCount} services from ORJ Technical Services in Dubai — electrical and power, plumbing and drainage, air conditioning, smart home automation, CCTV and access, specialist equipment installation, ceilings and fit-out, maintenance contracts.`,
 };
 
 export default function ServicesPage() {
   return (
     <>
-      {/* Page header */}
-      <section
-        className="py-16"
-        style={{
-          background: "linear-gradient(135deg, var(--green) 0%, var(--green-soft) 100%)",
-        }}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-sm font-semibold uppercase tracking-widest mb-2" style={{ color: "var(--green-accent)" }}>
-            What We Offer
-          </p>
-          <h1 className="text-4xl font-bold text-white mb-4">Our Services</h1>
-          <p className="text-gray-300 max-w-xl mx-auto">
-            Comprehensive technical services for commercial, residential, and industrial
-            clients across Dubai and the UAE.
-          </p>
-        </div>
-      </section>
-
-      <ServicesGrid />
+      <PageHero
+        eyebrow="What we offer"
+        title="Our services"
+        lede={`${serviceCount} services across ${serviceGroups.length} trades — for villas, offices, retail and industrial sites across Dubai and the UAE.`}
+      />
+      <ResponseBand />
+      <ServiceGroups />
+      <InstallationGallery />
       <CTASection />
     </>
   );

@@ -5,6 +5,7 @@ import TopBar from "@/components/layout/TopBar";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import WhatsAppFloat from "@/components/ui/WhatsAppFloat";
+import LocalBusinessJsonLd from "@/components/seo/LocalBusinessJsonLd";
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
@@ -21,11 +22,13 @@ const kufi = Noto_Kufi_Arabic({
 });
 
 export const metadata: Metadata = {
-  title: "ORJ Technical Services L.L.C. — AC, Ventilation & Fit-Out Experts in Dubai",
+  metadataBase: new URL("https://orjtechnicalservices.com"),
+  title:
+    "ORJ Technical Services L.L.C. — Electrical, Plumbing, AC & Equipment Installation in Dubai",
   description:
-    "Professional air conditioning, ventilation, fit-out, electrical, plumbing and technical maintenance services in Dubai, UAE. Licensed since 2014.",
+    "Licensed Dubai technical services company. Electrical, plumbing, air conditioning, smart home, CCTV, fit-out and specialist equipment installation. We answer in under one hour, 24/7.",
   keywords:
-    "AC services Dubai, ventilation Dubai, fit-out Dubai, HVAC maintenance UAE, ORJ Technical Services",
+    "electrical contractor Dubai, plumbing Dubai, AC installation Dubai, home automation Dubai, CCTV installation Dubai, equipment installation Dubai, gypsum ceiling Dubai, ORJ Technical Services",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -58,6 +61,7 @@ export default function RootLayout({
         <main id="main">{children}</main>
         <Footer />
         <WhatsAppFloat />
+        <LocalBusinessJsonLd />
       </body>
     </html>
   );

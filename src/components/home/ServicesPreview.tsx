@@ -1,70 +1,45 @@
-import {
-  AcIcon,
-  VentIcon,
-  MepIcon,
-  BoltIcon,
-  DropIcon,
-  ManpowerIcon,
-  DoubleRule,
-} from "@/components/ui/Icons";
+import Link from "next/link";
+import { serviceGroups, serviceCount } from "@/data/services";
+import { groupIcons, DoubleRule } from "@/components/ui/Icons";
 
-// The six headline services from the approved reference.
-// The /services route still lists the full nine.
-const services = [
-  {
-    icon: <AcIcon />,
-    title: "AC Installation & Maintenance",
-    desc: "Split, ducted and VRF systems — supply, installation, servicing, gas charging and annual maintenance contracts.",
-  },
-  {
-    icon: <VentIcon />,
-    title: "HVAC & Ventilation",
-    desc: "Kitchen extract hoods, fresh-air systems, duct fabrication, installation and deep cleaning.",
-  },
-  {
-    icon: <MepIcon />,
-    title: "Electromechanical (MEP)",
-    desc: "Integrated MEP maintenance for villas, offices, retail and industrial facilities across the UAE.",
-  },
-  {
-    icon: <BoltIcon />,
-    title: "Electrical Works",
-    desc: "DEWA-compliant wiring, distribution boards, lighting, fault-finding and capacity upgrades.",
-  },
-  {
-    icon: <DropIcon />,
-    title: "Plumbing & Sanitary",
-    desc: "Water supply, drainage, pumps, water heaters, leak detection and rapid repairs.",
-  },
-  {
-    icon: <ManpowerIcon />,
-    title: "Technical Manpower Supply",
-    desc: "Certified technicians and skilled trades on flexible hourly or project terms.",
-  },
-];
-
+/**
+ * The eight service groups, linked through to the full catalogue on /services.
+ * Content comes from src/data/services.ts so home and /services never drift.
+ */
 export default function ServicesPreview() {
   return (
     <section className="sect tinted" id="services">
       <div className="wrap">
         <div className="s-head center">
           <span className="s-eyebrow">What we do</span>
-          <h2 className="s-title">Technical services, end to end</h2>
+          <h2 className="s-title">Eight trades, one licensed team</h2>
           <DoubleRule center />
           <p className="s-sub">
-            From a single split AC to full facility MEP maintenance — one licensed team, one point
-            of contact.
+            Power, water, air, automation and finishes. One point of contact from the first visit to
+            the final test.
           </p>
         </div>
 
         <div className="svc-grid">
-          {services.map((s) => (
-            <article className="svc" key={s.title}>
-              <span className="ic">{s.icon}</span>
-              <h3>{s.title}</h3>
-              <p>{s.desc}</p>
-            </article>
-          ))}
+          {serviceGroups.map((g) => {
+            const Icon = groupIcons[g.icon];
+            return (
+              <Link className="svc" href={`/services#${g.id}`} key={g.id}>
+                <span className="ic">{Icon && <Icon />}</span>
+                <h3>{g.title}</h3>
+                <p>{g.services.map((s) => s.name).join(" · ")}</p>
+                <span className="svc-more">
+                  {g.services.length} {g.services.length === 1 ? "service" : "services"}
+                </span>
+              </Link>
+            );
+          })}
+        </div>
+
+        <div style={{ display: "flex", justifyContent: "center", marginTop: 36 }}>
+          <Link className="btn btn-call" href="/services">
+            See all {serviceCount} services
+          </Link>
         </div>
       </div>
     </section>
