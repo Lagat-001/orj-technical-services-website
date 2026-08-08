@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "gen:projects": "node scripts/generate-projects.mjs",
+    "gen:work": "node scripts/prepare-work-photos.mjs",
     "gen:icons": "node scripts/generate-brand-icons.mjs"
   },
   "dependencies": {

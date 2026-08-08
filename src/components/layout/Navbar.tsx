@@ -23,7 +23,7 @@ export default function Navbar() {
     <>
       <header className="site-header">
         <div className="wrap in">
-          <Link className="brand" href="/" aria-label="ORJ Technical Services — home">
+          <Link className="brand" href="/">
             <Image
               src="/emblem.png"
               alt="ORJ emblem"

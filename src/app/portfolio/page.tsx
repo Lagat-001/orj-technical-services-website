@@ -1,15 +1,14 @@
 import { Metadata } from "next";
 import PageHero from "@/components/layout/PageHero";
 import ResponseBand from "@/components/ui/ResponseBand";
-import InstallationGallery from "@/components/installations/InstallationGallery";
-import ProjectsGallery from "@/components/portfolio/ProjectsGallery";
+import WorkGallery from "@/components/work/WorkGallery";
 import CTASection from "@/components/home/CTASection";
-import { DoubleRule } from "@/components/ui/Icons";
+import { photoCount, workSets } from "@/data/work";
 
 export const metadata: Metadata = {
-  title: "Recent Work — Installation & Maintenance Projects in Dubai",
+  title: "Recent Work — Installation, Fit-Out and Tiling Projects in Dubai",
   description:
-    "Recent installation and maintenance work by ORJ Technical Services in Dubai — specialist equipment and therapy chamber installation, AC, electrical, plumbing and fit-out.",
+    "Recent work by ORJ Technical Services in Dubai — specialist equipment and therapy chamber installation, apartment fit-out, wet area waterproofing and large-format tiling.",
 };
 
 export default function PortfolioPage() {
@@ -17,24 +16,19 @@ export default function PortfolioPage() {
     <>
       <PageHero
         eyebrow="Our work"
-        title="Projects across Dubai"
-        lede="A selection of completed work across Dubai and the UAE. Every photograph is cropped to the work itself — we never publish anything that identifies a client or a property."
+        title="Recent work across Dubai"
+        lede={`${photoCount} photographs from ${workSets.length} recent jobs, each captioned with what was actually done. Every photograph is cropped to the work — we never publish anything that names a client or a property.`}
       />
       <ResponseBand />
-
-      <InstallationGallery />
-
-      <section className="sect tinted">
-        <div className="wrap">
-          <div className="s-head center">
-            <span className="s-eyebrow">More work</span>
-            <h2 className="s-title">Recent site photography</h2>
-            <DoubleRule center />
-          </div>
-        </div>
-        <ProjectsGallery bare />
-      </section>
-
+      <WorkGallery
+        filters
+        tinted
+        heading={{
+          eyebrow: "Recent jobs",
+          title: "What we have been building",
+          sub: "Pick a type of work to filter, then tap any photo to see it full size with the caption.",
+        }}
+      />
       <CTASection />
     </>
   );

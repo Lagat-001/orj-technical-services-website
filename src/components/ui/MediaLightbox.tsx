@@ -1,66 +1,62 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, useCallback } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import Image from "next/image";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import type { Project } from "@/data/projects";
+import type { WorkPhoto, WorkVideo } from "@/data/work";
 
-type Media = { type: "image" | "video"; src: string };
+export type MediaItem =
+  | ({ kind: "photo" } & WorkPhoto)
+  | ({ kind: "video" } & WorkVideo);
 
-interface LightboxProps {
-  project: Project | null;
+interface MediaLightboxProps {
+  items: MediaItem[];
+  index: number | null;
   onClose: () => void;
+  onNavigate: (next: number) => void;
+  label: string;
 }
 
-// Plain <video src>/poster need encoded URLs; next/image encodes on its own.
+// Plain <video src> and poster attributes need encoded paths; next/image encodes its own.
 const enc = (p: string) => encodeURI(p);
 
-export default function Lightbox({ project, onClose }: LightboxProps) {
+/** Caption-first viewer shared by every gallery on the site. */
+export default function MediaLightbox({
+  items,
+  index,
+  onClose,
+  onNavigate,
+  label,
+}: MediaLightboxProps) {
   const reduce = useReducedMotion();
   const dialogRef = useRef<HTMLDivElement>(null);
   const restoreFocusRef = useRef<HTMLElement | null>(null);
-  const [index, setIndex] = useState(0);
-  const [prevSlug, setPrevSlug] = useState<string | null>(null);
 
-  // Reset to the first item when a new project opens (adjust state during render
-  // — React's recommended alternative to a setState-in-effect).
-  const slug = project?.slug ?? null;
-  if (slug !== prevSlug) {
-    setPrevSlug(slug);
-    setIndex(0);
-  }
+  const count = items.length;
+  const open = index !== null && index >= 0 && index < count;
 
-  const media: Media[] = useMemo(() => {
-    if (!project) return [];
-    return [
-      ...project.images.map((src) => ({ type: "image" as const, src })),
-      ...project.videos.map((src) => ({ type: "video" as const, src })),
-    ];
-  }, [project]);
-
-  const count = media.length;
   const go = useCallback(
-    (dir: number) => setIndex((i) => (count ? (i + dir + count) % count : 0)),
-    [count]
+    (dir: number) => {
+      if (index === null || count === 0) return;
+      onNavigate((index + dir + count) % count);
+    },
+    [index, count, onNavigate]
   );
 
-  // Lock body scroll while open.
   useEffect(() => {
-    if (!project) return;
+    if (!open) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = prev;
     };
-  }, [project]);
+  }, [open]);
 
-  // Keyboard: Esc to close, arrows to navigate, Tab trapped within the dialog.
   useEffect(() => {
-    if (!project) return;
+    if (!open) return;
 
     restoreFocusRef.current = document.activeElement as HTMLElement | null;
-    // Move focus into the dialog on open.
     const focusTimer = window.setTimeout(() => dialogRef.current?.focus(), 0);
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -105,37 +101,38 @@ export default function Lightbox({ project, onClose }: LightboxProps) {
       document.removeEventListener("keydown", onKeyDown);
       restoreFocusRef.current?.focus?.();
     };
-  }, [project, count, go, onClose]);
+  }, [open, count, go, onClose]);
 
-  const current = media[index];
+  const current = open ? items[index] : null;
 
   return (
     <AnimatePresence>
-      {project && current && (
+      {current && (
         <motion.div
           ref={dialogRef}
           className="orj-lightbox"
           role="dialog"
           aria-modal="true"
-          aria-label={`${project.title} — media viewer`}
+          aria-label={`${label} — media viewer`}
           tabIndex={-1}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: reduce ? 0 : 0.2 }}
         >
-          {/* Header */}
           <div className="orj-lightbox-head">
             <div>
-              <div className="orj-lightbox-title">{project.title}</div>
-              <div className="orj-lightbox-cat">{project.category}</div>
+              <div className="orj-lightbox-title">{label}</div>
+              <div className="orj-lightbox-cat">
+                {current.kind === "video" ? "Video · " : ""}
+                {(index ?? 0) + 1} of {count}
+              </div>
             </div>
             <button className="orj-lb-btn" onClick={onClose} aria-label="Close viewer">
               <X size={20} />
             </button>
           </div>
 
-          {/* Stage */}
           <div className="orj-lightbox-stage">
             {count > 1 && (
               <button
@@ -148,26 +145,21 @@ export default function Lightbox({ project, onClose }: LightboxProps) {
             )}
 
             <div className="orj-lightbox-media">
-              {current.type === "image" ? (
+              {current.kind === "photo" ? (
                 <Image
                   key={current.src}
                   src={current.src}
-                  alt={`${project.title} — image ${index + 1}`}
-                  fill
+                  alt={current.alt}
+                  width={current.width}
+                  height={current.height}
                   priority
-                  className="object-contain"
-                  sizes="100vw"
+                  className="orj-lightbox-img"
+                  sizes="(max-width: 900px) 100vw, 900px"
                 />
               ) : (
-                <video
-                  key={current.src}
-                  controls
-                  preload="metadata"
-                  playsInline
-                  poster={project.cover ? enc(project.cover) : undefined}
-                >
+                <video key={current.src} controls preload="metadata" playsInline poster={enc(current.poster)}>
                   <source src={enc(current.src)} />
-                  Your browser does not support the video tag.
+                  Your browser cannot play this video.
                 </video>
               )}
             </div>
@@ -183,11 +175,7 @@ export default function Lightbox({ project, onClose }: LightboxProps) {
             )}
           </div>
 
-          {/* Footer counter */}
-          <div className="orj-lightbox-foot">
-            {current.type === "video" ? "VIDEO · " : ""}
-            {index + 1} / {count}
-          </div>
+          <p className="orj-lightbox-caption">{current.caption}</p>
         </motion.div>
       )}
     </AnimatePresence>

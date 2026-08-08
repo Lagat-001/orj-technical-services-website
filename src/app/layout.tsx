@@ -41,6 +41,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#155536",
+  // Lets the safe-area insets resolve on notched iPhones.
+  viewportFit: "cover",
 };
 
 export default function RootLayout({

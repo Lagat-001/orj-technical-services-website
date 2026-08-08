@@ -77,9 +77,9 @@ export default function AboutContent() {
             >
               <div className="grid grid-cols-2 gap-6 text-center">
                 {[
-                  { value: "10+", label: "Years in UAE" },
-                  { value: "500+", label: "Projects" },
-                  { value: "200+", label: "Clients" },
+                  { value: "2014", label: "Serving Dubai since" },
+                  { value: "15+", label: "Projects" },
+                  { value: "18+", label: "Clients" },
                   { value: "24/7", label: "Support" },
                 ].map((stat) => (
                   <div key={stat.label} className="py-4">

@@ -57,21 +57,24 @@ section {
 }
 .skip {
   position: absolute;
-  left: -9999px;
-  top: 0;
+  left: 12px;
+  top: 12px;
   background: var(--green);
   color: #fff;
   padding: 10px 16px;
   z-index: 100;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .skip:focus {
-  left: 12px;
-  top: 12px;
+  clip-path: none;
 }
 
 .wrap {
   width: min(var(--maxw), calc(100% - 40px));
   margin-inline: auto;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
 }
 
 /* ---------- Letterhead double-rule motif ---------- */
@@ -178,6 +181,7 @@ section {
 .tb-right a {
   display: inline-flex;
   align-items: center;
+  padding: 5px 0;
   gap: 6px;
   color: #DFF0E6;
   font-weight: 600;
@@ -251,6 +255,7 @@ section {
 .head-phone {
   display: none;
   align-items: center;
+  padding: 11px 0;
   gap: 8px;
   font-weight: 700;
   font-size: 0.9rem;
@@ -791,6 +796,9 @@ a.svc:hover h3 {
   display: block;
   word-break: break-word;
 }
+.crow a {
+  padding: 4px 0;
+}
 .crow a:hover {
   color: var(--green);
 }
@@ -858,6 +866,8 @@ a.svc:hover h3 {
   list-style: none;
 }
 .f-links a {
+  display: inline-block;
+  padding: 6px 0;
   font-size: 0.86rem;
   color: rgba(255, 255, 255, 0.84);
   font-weight: 500;
@@ -882,6 +892,10 @@ a.svc:hover h3 {
   flex: none;
   margin-top: 3px;
   color: var(--green-mint);
+}
+.f-meta a {
+  display: inline-block;
+  padding: 4px 0;
 }
 .f-meta a:hover {
   color: #fff;
@@ -969,10 +983,10 @@ a.svc:hover h3 {
   border-radius: 14px;
   padding: 14px 16px;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: stretch;
   gap: 12px;
+  min-width: 0;
 }
 .phone-line.is-primary {
   border-color: var(--green-accent);
@@ -990,8 +1004,9 @@ a.svc:hover h3 {
   color: var(--green-soft);
 }
 .phone-number {
-  display: block;
-  margin-top: 3px;
+  display: inline-block;
+  padding: 4px 0;
+  margin-top: 1px;
   font-weight: 700;
   font-size: 1rem;
   color: var(--ink);
@@ -1007,8 +1022,14 @@ a.svc:hover h3 {
   text-underline-offset: 3px;
 }
 .phone-actions {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 8px;
+  min-width: 0;
+}
+.phone-actions .btn-sm {
+  padding: 0 10px;
+  min-width: 0;
 }
 .phone-lines.on-dark .phone-line {
   background: rgba(255, 255, 255, 0.05);
@@ -1236,6 +1257,31 @@ a.svc:hover h3 {
 .install-scope {
   margin-top: 18px;
 }
+.install-count {
+  margin-top: 18px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--green-soft);
+}
+.install-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(9, 32, 20, 0.35);
+  color: #fff;
+  pointer-events: none;
+}
+.install-play svg {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(9, 32, 20, 0.72);
+  padding: 9px;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+}
 
 /* Masonry columns: the photos are tall, so nothing is cropped to fit a tile. */
 .install-grid {
@@ -1337,7 +1383,8 @@ a.svc:hover h3 {
 .field textarea {
   width: 100%;
   font-family: inherit;
-  font-size: 0.92rem;
+  /* 16px exactly — iOS Safari zooms the page when a focused control is smaller. */
+  font-size: 16px;
   color: var(--ink);
   background: var(--paper);
   border: 1px solid var(--line);
@@ -1416,7 +1463,7 @@ a.svc:hover h3 {
 /* ---------- WhatsApp FAB ---------- */
 .fab {
   position: fixed;
-  right: 18px;
+  right: calc(18px + env(safe-area-inset-right));
   bottom: calc(18px + env(safe-area-inset-bottom));
   z-index: 60;
   width: 58px;
@@ -1488,97 +1535,6 @@ a.svc:hover h3 {
   border-color: transparent;
 }
 
-.pf-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 18px;
-  margin-top: 40px;
-}
-.pf {
-  position: relative;
-  display: block;
-  width: 100%;
-  padding: 0;
-  text-align: left;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  overflow: hidden;
-  cursor: pointer;
-  transition: box-shadow 0.18s ease;
-}
-.pf:hover {
-  box-shadow: var(--shadow);
-}
-.pf .thumb {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  background: linear-gradient(135deg, #123F28, #1E7A4B);
-}
-.pf .thumb img {
-  object-fit: cover;
-  transition: transform 0.4s ease;
-}
-.pf:hover .thumb img {
-  transform: scale(1.05);
-}
-.pf .cat {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  background: rgba(255, 255, 255, 0.94);
-  color: var(--green);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  padding: 5px 11px;
-  border-radius: 999px;
-  z-index: 2;
-}
-.pf .count {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  background: rgba(14, 59, 37, 0.78);
-  color: #fff;
-  font-size: 0.66rem;
-  font-weight: 600;
-  padding: 5px 11px;
-  border-radius: 999px;
-  z-index: 2;
-}
-.pf .count span {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-.pf .count svg {
-  width: 13px;
-  height: 13px;
-  color: var(--green-mint);
-}
-.pf .body {
-  padding: 18px 20px 20px;
-}
-.pf h3 {
-  font-size: 0.99rem;
-  font-weight: 700;
-  color: var(--ink);
-}
-.pf p {
-  font-size: 0.85rem;
-  color: var(--muted);
-  margin-top: 6px;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
 /* ---------- Lightbox ---------- */
 .orj-lightbox {
   position: fixed;
@@ -1626,7 +1582,8 @@ a.svc:hover h3 {
   align-items: center;
   justify-content: center;
 }
-.orj-lightbox-media video {
+.orj-lightbox-media video,
+.orj-lightbox-img {
   max-width: 100%;
   max-height: 100%;
   width: auto;
@@ -1704,14 +1661,6 @@ a.svc:hover h3 {
   .hero-cta {
     margin-top: 18px;
   }
-  .phone-line {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .phone-actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
   .promise-cta {
     width: 100%;
   }
@@ -1755,7 +1704,7 @@ a.svc:hover h3 {
     columns: 3;
   }
 }
-@media (min-width: 1024px) {
+@media (min-width: 1120px) {
   .f-cols-in {
     grid-template-columns: 1.25fr 0.75fr 1fr 1.15fr;
     gap: 40px;
@@ -1776,9 +1725,6 @@ a.svc:hover h3 {
   .trust .grid,
   .facts .grid {
     grid-template-columns: repeat(4, 1fr);
-  }
-  .pf-grid {
-    grid-template-columns: repeat(3, 1fr);
   }
   .why-grid {
     grid-template-columns: repeat(4, 1fr);

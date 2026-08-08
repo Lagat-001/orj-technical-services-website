@@ -236,6 +236,14 @@ export function PhotoIcon() {
   );
 }
 
+export function PlayIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M8.5 5.6v12.8c0 .6.7 1 1.2.6l9.4-6.4c.5-.3.5-1 0-1.3L9.7 5c-.5-.4-1.2 0-1.2.6z" />
+    </svg>
+  );
+}
+
 export function VideoIcon() {
   return (
     <svg {...stroke}>

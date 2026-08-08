@@ -14,16 +14,28 @@ import { WhatsAppIcon } from "@/components/ui/Icons";
  */
 export default function WhatsAppFloat() {
   const pathname = usePathname();
-  const [shown, setShown] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [atFooter, setAtFooter] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setShown(window.scrollY > 420);
+    const onScroll = () => setScrolled(window.scrollY > 420);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  if (pathname === "/contact" || !shown) return null;
+  // Step aside once the footer's own call and WhatsApp buttons are on screen.
+  useEffect(() => {
+    const footer = document.querySelector("footer.site-footer");
+    if (!footer) return;
+    const io = new IntersectionObserver(([entry]) => setAtFooter(entry.isIntersecting), {
+      rootMargin: "0px 0px -20% 0px",
+    });
+    io.observe(footer);
+    return () => io.disconnect();
+  }, [pathname]);
+
+  if (pathname === "/contact" || !scrolled || atFooter) return null;
 
   return (
     <a

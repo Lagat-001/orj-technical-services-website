@@ -2,9 +2,10 @@ import { Metadata } from "next";
 import PageHero from "@/components/layout/PageHero";
 import ResponseBand from "@/components/ui/ResponseBand";
 import ServiceGroups from "@/components/services/ServiceGroups";
-import InstallationGallery from "@/components/installations/InstallationGallery";
+import WorkGallery from "@/components/work/WorkGallery";
 import CTASection from "@/components/home/CTASection";
 import { serviceCount, serviceGroups } from "@/data/services";
+import { workSets, featuredSetId } from "@/data/work";
 
 export const metadata: Metadata = {
   title: "Services — Electrical, Plumbing, AC, Automation & Installation in Dubai",
@@ -21,7 +22,15 @@ export default function ServicesPage() {
       />
       <ResponseBand />
       <ServiceGroups />
-      <InstallationGallery />
+      <WorkGallery
+        sets={workSets.filter((s) => s.id === featuredSetId)}
+        heading={{
+          eyebrow: "Engineering & installation",
+          title: "Chambers and specialist equipment, installed properly",
+          sub: "Imported equipment often lands on site with no installation team behind it. We take it from crate to commissioned — assembly, power, controls, testing and handover.",
+        }}
+        moreLink
+      />
       <CTASection />
     </>
   );
